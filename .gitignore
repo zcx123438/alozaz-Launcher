@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.swp
+
+# 启动器运行时数据与账号凭据（含微软 refresh token），切勿提交
+# 注意：路径锚定到项目根目录，避免误伤 web/assets 静态资源
+/config.json
+/accounts.json
+/logs/
+/game/
+/java/
+/natives/
+/libraries/
+/assets/
+/versions/
+/data/

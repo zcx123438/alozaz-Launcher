@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070f">
+<title>Aloxaz Launcher</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true">
+  <span class="a1"></span><span class="a2"></span><span class="a3"></span>
+  <div class="grid-mask"></div>
+</div>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="logo-mark"><img src="/assets/logo.png" alt="Aloxaz"></div>
+    <nav class="rail-nav">
+      <button class="rail-btn active" data-view="home" title="首页">
+        <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
+        <em>首页</em>
+      </button>
+      <button class="rail-btn" data-view="versions" title="版本库">
+        <svg viewBox="0 0 24 24"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>
+        <em>版本</em>
+      </button>
+      <button class="rail-btn" data-view="account" title="账号">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4-5.4 7.5-5.4S18.1 16.4 19.5 20"/></svg>
+        <em>账号</em>
+      </button>
+      <button class="rail-btn" data-view="logs" title="日志">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 10 2.5 2L7 14M12.5 14.5H17"/></svg>
+        <em>日志</em>
+      </button>
+      <button class="rail-btn" data-view="settings" title="设置">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
+        <em>设置</em>
+      </button>
+    </nav>
+    <div class="rail-foot">v<span id="appVer">1.0.0</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <h1 id="viewTitle">首页</h1>
+        <p id="viewSub">选择一个版本，点击开始游戏</p>
+      </div>
+      <div class="tb-right">
+        <span class="pill" id="javaPill" title="Java 状态"><i class="dot"></i><span>检测中</span></span>
+        <button class="account-chip" id="accountChip">
+          <span class="avatar" id="avatarLetter">A</span>
+          <span class="acc-text"><b id="accName">未登录</b><small id="accType">点击添加账号</small></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ 首页 ============ -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="tag">NEW</span> 全新风格 · 四端同源</div>
+          <h2>Aloxaz<span>Launcher</span></h2>
+          <p>微软登录 / 离线登录 · 一键下载依赖 · 自动匹配 Java<br>Windows 11/10 · macOS · Linux · 手机遥控</p>
+          <div class="hero-actions">
+            <button class="btn-play" id="playBtn">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5z"/></svg>
+              <span>开始游戏</span>
+            </button>
+            <div class="version-pick">
+              <label>当前版本</label>
+              <select id="versionSelect"></select>
+            </div>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="orb"></div>
+          <img src="/assets/logo.png" alt="">
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card stat">
+          <span class="stat-label">已安装版本</span>
+          <b id="statInstalled">0</b>
+          <small id="statInstalledHint">去版本库下载一个</small>
+        </div>
+        <div class="card stat">
+          <span class="stat-label">Java 运行时</span>
+          <b id="statJava">—</b>
+          <small id="statJavaHint">未检测到</small>
+        </div>
+        <div class="card stat">
+          <span class="stat-label">当前账号</span>
+          <b id="statAccount">未登录</b>
+          <small id="statAccountHint">支持微软 / 离线</small>
+        </div>
+      </div>
+
+      <div class="card tips">
+        <div class="tips-head">快速开始</div>
+        <ol class="steps">
+          <li><b>登录</b><span>离线填个名字就能玩；有正版就点微软登录。</span></li>
+          <li><b>装版本</b><span>版本库挑一个正式版点“安装”，会自动下载客户端、依赖库和资源。</span></li>
+          <li><b>开玩</b><span>回到首页点“开始游戏”，日志会实时显示在日志页。</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 版本库 ============ -->
+    <section class="view" id="view-versions">
+      <div class="toolbar">
+        <div class="chips" id="typeChips">
+          <button class="chip active" data-kind="release">正式版</button>
+          <button class="chip" data-kind="snapshot">快照</button>
+          <button class="chip" data-kind="installed">已安装</button>
+          <button class="chip" data-kind="all">全部</button>
+        </div>
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="versionSearch" placeholder="搜索版本号，例如 1.21 或 26.3">
+        </div>
+        <button class="btn-ghost" id="refreshVersions">刷新清单</button>
+      </div>
+      <div class="list" id="versionList">
+        <div class="empty">正在加载版本清单…</div>
+      </div>
+    </section>
+
+    <!-- ============ 账号 ============ -->
+    <section class="view" id="view-account">
+      <div class="account-grid">
+        <div class="card acc-card">
+          <div class="acc-card-head">
+            <div class="acc-icon offline">离</div>
+            <div><b>离线登录</b><small>无需正版，单机 / 局域网联机</small></div>
+          </div>
+          <div class="field">
+            <label>游戏内名字</label>
+            <input id="offlineName" maxlength="16" placeholder="例如 Steve">
+          </div>
+          <button class="btn-primary" id="offlineLogin">使用离线账号</button>
+        </div>
+
+        <div class="card acc-card">
+          <div class="acc-card-head">
+            <div class="acc-icon ms">微</div>
+            <div><b>微软登录</b><small>正版账号 · 设备码授权，不用输密码</small></div>
+          </div>
+          <div class="ms-flow" id="msFlow">
+            <p class="hint" id="msHint">点击下方按钮获取登录码，然后到 microsoft.com/link 输入。</p>
+            <div class="code-box hidden" id="codeBox">
+              <span class="code" id="userCode">--------</span>
+              <a class="link" id="verifyLink" target="_blank" rel="noreferrer">打开授权页面 ↗</a>
+            </div>
+            <button class="btn-primary" id="msLogin">获取登录码</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <b>我的账号</b>
+          <small id="accCount">0 个</small>
+        </div>
+        <div class="list" id="accountList">
+          <div class="empty">还没有账号</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 日志 ============ -->
+    <section class="view" id="view-logs">
+      <div class="toolbar">
+        <div class="run-state" id="runState"><i class="dot"></i><span>未运行</span></div>
+        <div class="spacer"></div>
+        <label class="switch small"><input type="checkbox" id="autoScroll" checked><span></span>自动滚动</label>
+        <button class="btn-ghost" id="clearLogs">清屏</button>
+        <button class="btn-danger" id="stopGame">结束进程</button>
+      </div>
+      <pre class="console" id="console">等待启动游戏…</pre>
+    </section>
+
+    <!-- ============ 设置 ============ -->
+    <section class="view" id="view-settings">
+      <div class="card">
+        <div class="card-head"><b>运行设置</b><small>改完点保存，下次启动生效</small></div>
+        <div class="form-grid">
+          <div class="field">
+            <label>内存分配 <span class="val" id="memVal">4096 MB</span></label>
+            <input type="range" id="memRange" min="1024" max="16384" step="512" value="4096">
+            <small>建议 4–8 GB；给系统留出余量</small>
+          </div>
+          <div class="field">
+            <label>下载线程</label>
+            <input type="number" id="threadsInput" min="1" max="32" value="16">
+            <small>网络差就调小，16 一般最快</small>
+          </div>
+          <div class="field">
+            <label>Java 路径</label>
+            <input id="javaPath" placeholder="留空 = 自动检测（或自动下载官方 Java）">
+            <small id="javaHintText">当前：—</small>
+          </div>
+          <div class="field">
+            <label>游戏目录</label>
+            <input id="gameDir" placeholder="留空 = 启动器数据目录下的 game 文件夹">
+            <small>存档、模组、资源包都在这里</small>
+          </div>
+          <div class="field">
+            <label>微软应用 Client ID</label>
+            <input id="clientId" placeholder="Azure 应用注册里的应用程序(客户端) ID">
+            <small>微软登录必填，注册方法见 README</small>
+          </div>
+          <div class="field">
+            <label>附加 JVM 参数</label>
+            <input id="jvmArgs" placeholder="例如 -XX:+UseG1GC -Dfile.encoding=UTF-8">
+            <small>不懂就留空</small>
+          </div>
+          <div class="field row">
+            <div><label>自动下载官方 Java</label><small>缺少对应版本 Java 时自动装</small></div>
+            <label class="switch"><input type="checkbox" id="autoJava"><span></span></label>
+          </div>
+        </div>
+        <div class="card-foot">
+          <button class="btn-primary" id="saveSettings">保存设置</button>
+        </div>
+      </div>
+
+      <div class="card about">
+        <div class="card-head"><b>关于</b><small>Aloxaz Launcher <span id="aboutVer">1.0.0</span></small></div>
+        <div class="kv"><span>数据目录</span><code id="dataDir">—</code></div>
+        <div class="kv"><span>系统</span><code id="osInfo">—</code></div>
+        <div class="kv"><span>手机遥控地址</span><code id="lanUrl">—</code><small class="muted">（需用 --lan 启动）</small></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 底部任务条 -->
+<div class="dock hidden" id="dock">
+  <div class="dock-inner">
+    <div class="dock-text">
+      <b id="dockTitle">下载中</b>
+      <small id="dockSub">0%</small>
+    </div>
+    <div class="bar"><i id="dockBar"></i></div>
+    <button class="dock-close" id="dockClose">×</button>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<script src="/app.js"></script>
+</body>
+</html>
