@@ -1,8 +1,20 @@
 # Aloxaz Launcher
 
-一个全新风格的 Minecraft 启动器。**纯 Python 标准库实现，零第三方依赖**（只需要系统里有 Python 3.9+），下载、登录、启动全部自己完成，不依赖官方启动器。
+一个全新风格的 Minecraft 启动器。**纯 Python 标准库实现，零第三方依赖**（从源码运行需 Python 3.9+；Windows 便携版已内置运行时），下载、登录、启动全部自己完成，不依赖官方启动器。
 
 界面是本地 Web UI：启动后自动打开浏览器，同时也适配手机浏览器，可以在同一个 Wi-Fi 下用手机遥控电脑上的游戏。
+
+## 下载
+
+前往 [Releases 页面](https://github.com/zcx123438/alozaz-Launcher/releases) 按平台下载，双击即可使用：
+
+| 平台 | 附件 | 说明 |
+| --- | --- | --- |
+| Windows | `AloxazLauncher-Windows.zip` | 便携版，已内置 Python 运行时。解压到任意目录后双击 `AloxazLauncher.exe`，**无需另外安装 Python** |
+| macOS | `AloxazLauncher-macOS.zip` | 解压出 `Aloxaz Launcher.app`，拖进「应用程序」即可；需系统有 Python 3.9+。包内附「制作 DMG.command」可生成 DMG 安装镜像 |
+| Linux | `AloxazLauncher-Linux.zip` | 内含 `.deb` 安装包，解压后执行 `sudo dpkg -i aloxaz-launcher_1.1.0_all.deb` |
+
+> 首次运行被系统拦截属正常：Windows SmartScreen 点「更多信息 → 仍要运行」；macOS 提示「无法验证开发者」时右键 → 打开（或执行 `xattr -dr com.apple.quarantine "/Applications/Aloxaz Launcher.app"`）。三个包都自带完整源码，可自行查看。
 
 ## 功能
 
@@ -17,8 +29,12 @@
 
 ## 快速开始
 
-1. 装 Python 3.9 或更高版本（Windows 安装时记得勾选 **Add Python to PATH**）
-2. 解压本目录，双击对应脚本：
+**推荐：直接下载上面的平台软件包**，双击即可运行；Windows 便携版已内置 Python，不需要另外安装。
+
+想从源码运行（需要 Python 3.9+，Windows 安装时记得勾选 **Add Python to PATH**）：
+
+1. 克隆本仓库或下载源码压缩包
+2. 双击对应脚本：
    - Windows：`start.bat`
    - macOS：`start-mac.command`（首次可能需要 `chmod +x start-mac.command`）
    - Linux：`./start.sh`
@@ -107,6 +123,9 @@ Mojang 资源服务器在国内速度不稳定。把「下载线程」调到 24 
 **杀毒软件报警**
 启动器会启动 `java` 进程并写文件，属于正常行为；源码全在里面，可以自己看。
 
+**Windows 版双击 exe 没反应**
+先看 `%LOCALAPPDATA%\Aloxaz\logs\launcher-stdio.log`，程序自身报错写在 `%APPDATA%\Aloxaz\launcher-error.log`。
+
 ## 项目结构
 
 ```
@@ -124,6 +143,8 @@ AloxazLauncher/
 ├── start.bat / start-mac.command / start.sh / start-lan.bat
 └── README.md
 ```
+
+> 上面是源码仓库结构。平台软件包的内容略有不同：Windows 版把源码放在 `app/` 并附带 `runtime/`（内置 Python）；macOS 版把源码放在 `Aloxaz Launcher.app/Contents/Resources/app/`；Linux 版为 `.deb` 安装包。
 
 ## 说明
 
