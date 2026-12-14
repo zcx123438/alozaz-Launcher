@@ -27,28 +27,6 @@
 - **实时日志**：游戏输出清洗成可读文本，实时滚动，可一键结束进程
 - **跨平台**：Windows 10/11、macOS、Linux 同一套代码；手机浏览器访问即用
 
-## 快速开始
-
-**推荐：直接下载上面的平台软件包**，双击即可运行；Windows 便携版已内置 Python，不需要另外安装。
-
-想从源码运行（需要 Python 3.9+，Windows 安装时记得勾选 **Add Python to PATH**）：
-
-1. 克隆本仓库或下载源码压缩包
-2. 双击对应脚本：
-   - Windows：`start.bat`
-   - macOS：`start-mac.command`（首次可能需要 `chmod +x start-mac.command`）
-   - Linux：`./start.sh`
-3. 浏览器会自动打开 `http://127.0.0.1:8765`，按提示：登录 → 版本库安装 → 开始游戏
-
-也可以直接命令行运行：
-
-```bash
-python main.py                 # 默认端口 8765，仅本机可访问
-python main.py --lan           # 允许同局域网设备（手机）访问
-python main.py --port 9000     # 换端口
-python main.py --dryrun 1.21.4 # 只打印启动命令，用于排查
-python main.py --data-dir D:\MC\Aloxaz   # 自定义数据目录
-```
 
 ## 首次使用要做的两件事
 
