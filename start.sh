@@ -1,8 +1,7 @@
-#!/bin/bash
-# Aloxaz Launcher（Linux）
-cd "$(dirname "$0")" || exit 1
-if ! command -v python3 >/dev/null 2>&1; then
-  echo "没有找到 python3，请先安装 Python 3.9+"
-  exit 1
+#!/usr/bin/env bash
+cd "$(dirname "$0")"
+if [ ! -f build/aloxaz-launcher.jar ]; then
+  echo "未找到 jar，正在构建..."
+  bash build.sh || exit 1
 fi
-python3 main.py "$@"
+exec java -jar build/aloxaz-launcher.jar "$@"

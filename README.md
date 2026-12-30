@@ -1,20 +1,20 @@
 # Aloxaz Launcher
 
-一个全新风格的 Minecraft 启动器。**纯 Python 标准库实现，零第三方依赖**（从源码运行需 Python 3.9+；Windows 便携版已内置运行时），下载、登录、启动全部自己完成，不依赖官方启动器。
+一个全新风格的 Minecraft 启动器，**纯 Java 实现，零第三方依赖**（仅需 JDK / JRE 17+，Windows 便携版已内置 Java 运行时）。下载、登录、启动全部自己完成，不依赖官方启动器。
 
 界面是本地 Web UI：启动后自动打开浏览器，同时也适配手机浏览器，可以在同一个 Wi-Fi 下用手机遥控电脑上的游戏。
 
 ## 下载
 
-前往 [Releases 页面](https://github.com/zcx123438/alozaz-Launcher/releases) 按平台下载，双击即可使用：
+前往 [Releases 页面](https://github.com/zcx123438/alozaz-Launcher/releases) 按平台下载，解压即可使用：
 
 | 平台 | 附件 | 说明 |
 | --- | --- | --- |
-| Windows | `AloxazLauncher-Windows.zip` | 便携版，已内置 Python 运行时。解压到任意目录后双击 `AloxazLauncher.exe`，**无需另外安装 Python** |
-| macOS | `AloxazLauncher-macOS.zip` | 解压出 `Aloxaz Launcher.app`，拖进「应用程序」即可；需系统有 Python 3.9+。包内附「制作 DMG.command」可生成 DMG 安装镜像 |
-| Linux | `AloxazLauncher-Linux.zip` | 内含 `.deb` 安装包，解压后执行 `sudo dpkg -i aloxaz-launcher_1.1.0_all.deb` |
+| **Windows** | `AloxazLauncher-Windows.zip` | 便携版，已内置 Java 运行时。解压到任意目录后双击 `AloxazLauncher.exe`（或 `start.bat`），**无需另外安装 Java** |
+| **macOS** | `AloxazLauncher-macOS.zip` | 解压出 `Aloxaz Launcher.app`，拖进「应用程序」即可；需系统有 Java 17+。包内附「制作 DMG.command」可生成 DMG 安装镜像 |
+| **Linux** | `AloxazLauncher-Linux.zip` | 内含 `.deb` 安装包，解压后执行 `sudo dpkg -i aloxaz-launcher_1.1.0_all.deb` |
 
-> 首次运行被系统拦截属正常：Windows SmartScreen 点「更多信息 → 仍要运行」；macOS 提示「无法验证开发者」时右键 → 打开（或执行 `xattr -dr com.apple.quarantine "/Applications/Aloxaz Launcher.app"`）。三个包都自带完整源码，可自行查看。
+> 首次运行被系统拦截属正常：Windows SmartScreen 点「更多信息 → 仍要运行」；macOS 提示「无法验证开发者」时右键 → 打开（或执行 `xattr -dr com.apple.quarantine "/Applications/Aloxaz Launcher.app"`）。程序源码全部开放，可自行查看。
 
 ## 功能
 
@@ -49,7 +49,7 @@
 
 ## 数据目录
 
-默认位置（可在设置里改游戏目录）：
+默认位置（可在设置里改游戏目录）；与旧版启动器数据格式完全兼容，可直接复用已有游戏数据：
 
 | 系统 | 路径 |
 | --- | --- |
@@ -76,7 +76,7 @@ Aloxaz/
 
 Minecraft Java 版依赖桌面图形栈，原版客户端不能直接在 Android 上跑。所以 Android 端的用法是**手机遥控**：
 
-1. 电脑上用 `start.bat --lan` 或 `python main.py --lan` 启动
+1. 电脑上用 `start.bat --lan` 或 `java -jar build/aloxaz-launcher.jar --lan` 启动
 2. 控制台会打印形如 `http://192.168.1.10:8765` 的地址
 3. 手机连同一个 Wi-Fi，用浏览器打开这个地址
 
@@ -108,21 +108,24 @@ Mojang 资源服务器在国内速度不稳定。把「下载线程」调到 24 
 
 ```
 AloxazLauncher/
-├── main.py              # 入口：参数解析、启动本地服务、打开浏览器
-├── aloxaz/
-│   ├── paths.py         # 配置、账号存储、各平台目录
-│   ├── net.py           # HTTP、并发下载、SHA1 校验、进度聚合
-│   ├── versions.py      # 版本清单、规则匹配、依赖解析、安装
-│   ├── auth.py          # 离线登录 + 微软设备码登录
-│   ├── java.py          # Java 检测与官方运行时下载
-│   ├── launch.py        # 启动命令拼装、进程与日志管理
-│   └── server.py        # 本地 HTTP API + 静态资源
-├── web/                 # 界面（原生 HTML/CSS/JS，无构建步骤）
-├── start.bat / start-mac.command / start.sh / start-lan.bat
+├── src/com/aloxaz/launcher/
+│   ├── Main.java          # 入口：参数解析、端口选择、启动服务、打开浏览器
+│   ├── Json.java          # 零依赖 JSON 解析与序列化
+│   ├── Config.java        # 配置、账号存储、跨平台路径
+│   ├── Net.java           # HTTP、并发下载、SHA1 校验、进度聚合
+│   ├── Versions.java      # 版本清单、规则匹配、依赖解析、安装
+│   ├── Auth.java          # 离线登录 + 微软设备码登录
+│   ├── JavaUtil.java      # Java 检测与官方运行时下载
+│   ├── Launch.java        # 启动命令拼装、进程与日志管理
+│   └── Server.java        # 本地 HTTP API + 静态资源
+├── web/                   # 界面（原生 HTML/CSS/JS，无构建步骤）
+├── build.sh / build.bat   # 构建脚本（JDK 17+）
+├── start.sh / start.bat / start-mac.command / start-lan.bat
+├── .gitattributes
 └── README.md
 ```
 
-> 上面是源码仓库结构。平台软件包的内容略有不同：Windows 版把源码放在 `app/` 并附带 `runtime/`（内置 Python）；macOS 版把源码放在 `Aloxaz Launcher.app/Contents/Resources/app/`；Linux 版为 `.deb` 安装包。
+> 上面是源码仓库结构。平台软件包的内容略有不同：Windows 版把 jar 与内置 JRE 一起打包；macOS 版把 jar 放在 `Aloxaz Launcher.app/Contents/Resources/`；Linux 版为 `.deb` 安装包。
 
 ## 说明
 

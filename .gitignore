@@ -1,9 +1,8 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-.venv/
-venv/
+# Java 构建产物
+build/
+*.class
+*.jar
+hs_err_pid*.log
 
 # 系统与编辑器
 .DS_Store
@@ -11,7 +10,7 @@ Thumbs.db
 *.swp
 
 # 启动器运行时数据与账号凭据（含微软 refresh token），切勿提交
-# 注意：路径锚定到项目根目录，避免误伤 web/assets 静态资源
+# 路径锚定到项目根目录，避免误伤 web/assets
 /config.json
 /accounts.json
 /logs/
