@@ -1,3 +1,4 @@
-# GitHub 语言统计：仅把 .java 识别为可执行代码，仓库主语言显示为 Java
+# GitHub 语言统计：项目为纯 Java 实现，仅统计 .java 源码
 * linguist-detectable=false
 *.java linguist-detectable=true
+*.md linguist-documentation=true
